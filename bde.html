@@ -41,8 +41,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-  :root { --accent:#007C92; --accent-rgb:0,124,146; --accent-dark:#00596a; }
-  html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+  :root { --accent:#007C92; --accent-rgb:0,124,146; --accent-dark:#00596a; --other:#8C1515; --other-dark:#6d1010; --other-tint:#F5EBEB; --other-tint-hover:#EEDDDD; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   @media (min-width:1024px){ html{ scroll-padding-top: 62px; } }
   body { font-family:'Source Sans 3',sans-serif; }
   .accent-bg{ background-color:var(--accent); }
@@ -76,12 +76,13 @@
   .coin:hover .coin-inner{ transform:rotateY(180deg) scale(1.08); }
 
   .side-panel{ transition:opacity .5s ease, filter .5s ease; cursor:pointer; }
-  .side-inactive{ opacity:.55; filter:saturate(.7); }
+  .side-inactive{ background:var(--other-tint); }
+  .side-panel.side-inactive:hover{ filter:none; background:var(--other-tint-hover); }
   .side-panel:hover{ filter:brightness(1.06); }
 
   .avatar-fallback{ font-weight:700; background-color:var(--accent); }
-  .link-chip{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--accent); border:1px solid rgba(var(--accent-rgb),.35); border-radius:9999px; padding:4px 10px; }
-  .link-chip:hover{ background-color:rgba(var(--accent-rgb),.08); }
+  .link-chip{ font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; white-space:nowrap; }
+  .link-chip:hover{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
   /* Links inside running prose. Underlined by default: inside a paragraph, colour alone
      isn't a sufficient affordance (WCAG 1.4.1), and these sit in text a reader is
      scanning rather than in a row of obvious controls. */
@@ -135,8 +136,8 @@
 
   /* Below lg: wordless, with hover/tap revealing the same content. */
   .cycle-cap{ position:absolute; left:0; right:0; bottom:0; padding:9px 12px;
-    font-size:10px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    color:#8C8578; text-align:center; background:linear-gradient(transparent,#FAF9F6 55%);
+    font-size:12.5px; font-weight:600;
+    color:#6B6560; text-align:center; background:linear-gradient(transparent,#FAF9F6 55%);
     transition:opacity .25s ease; }
   .cycle-over{ position:absolute; inset:0; padding:20px 18px; background:rgba(250,249,246,.955);
     display:flex; flex-direction:column; justify-content:center; gap:11px; text-align:left;
@@ -153,15 +154,10 @@
   @keyframes pubFlash{ 0%,55%{ background:rgba(var(--accent-rgb),.16);
       box-shadow:0 0 0 2px rgba(var(--accent-rgb),.45); } 100%{ background:transparent;
       box-shadow:0 0 0 2px rgba(var(--accent-rgb),0); } }
-  /* Citation count. Lives on the chip row with the links, so it reads as part of a
-     scannable column rather than something buried mid-sentence. Deliberately styled as
-     INFO not ACTION: filled tint + sentence case, where .link-chip is outlined +
-     uppercase. Text is --accent-dark because the base accent on this tint is only
-     4.27:1 on teal — below AA for 11px. */
-  .cite-badge{ font-size:11px; font-weight:700; color:var(--accent-dark);
-    background:rgba(var(--accent-rgb),.10); border-radius:9999px; padding:2px 10px;
-    white-space:nowrap; }
-  a.cite-badge:hover{ background:rgba(var(--accent-rgb),.20); text-decoration:underline;
+  /* Citation count, after the citation. Styled as INFO not ACTION: muted grey text,
+     where the links below it are accent-coloured. */
+  .cite-badge{ font-size:13px; font-weight:400; color:#6B6560; white-space:nowrap; }
+  a.cite-badge:hover{ color:#2E2D29; text-decoration:underline;
     text-decoration-thickness:1px; text-underline-offset:2px; }
   details > summary::-webkit-details-marker{ display:none; }
   details summary{ list-style:none; }
@@ -185,7 +181,7 @@
   .filter-pill-primary.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
   .media-tag{ font-size:10px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; border-radius:9999px; padding:3px 9px; background:rgba(var(--accent-rgb),.08); color:var(--accent); }
   .pill-divider{ width:1px; align-self:stretch; background:#DAD7CB; margin:2px 6px; }
-  .team-tag-pill{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.02em; color:var(--accent); background:rgba(var(--accent-rgb),.08); border-radius:9999px; padding:2px 8px; display:inline-block; }
+  .team-tag-pill{ font-size:11px; font-weight:600; color:var(--accent); background:rgba(var(--accent-rgb),.08); border-radius:9999px; padding:2px 8px; display:inline-block; }
   .team-photo-wrap img{ transition:transform .4s ease; }
   .team-card:hover .team-photo-wrap img, .team-card:focus-within .team-photo-wrap img, .team-card.expanded .team-photo-wrap img{ transform:scale(1.08); }
   .team-expand{ position:absolute; inset:0; background:#fff; border-radius:1rem;
@@ -197,9 +193,9 @@
     opacity:1; visibility:visible; transition:opacity .3s ease, transform .3s ease, visibility 0s; transform:scale(1); pointer-events:auto; }
   .team-expand-bio{ font-size:12px; color:#4D4F53; line-height:1.5; }
   .team-expand-tags{ display:flex; flex-wrap:wrap; gap:4px; margin-top:10px; }
-  .team-expand-links{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .team-expand-links{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; }
   .team-expand-pubs{ margin-top:12px; border-top:1px solid #EDE9E0; padding-top:10px; }
-  .team-expand-pubs-title{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#6B6560; }
+  .team-expand-pubs-title{ font-size:12px; font-weight:700; color:#2E2D29; }
   .team-expand-pubs ul{ list-style:none; margin:0; padding:0; }
   .team-expand-pubs li{ font-size:11px; color:#4D4F53; margin-top:6px; line-height:1.4; }
   .team-expand-pubs a{ color:var(--accent); font-weight:600; text-decoration:none; }
@@ -228,15 +224,15 @@
     border:1px solid #E4E1D7; background:#fff; border-radius:.75rem;
     padding:8px 10px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
   @media (min-width:1024px){ .pubs-years{ position:sticky; top:61px; } }
-  .pubs-years-label{ font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
-    color:#8C8578; margin-right:2px; }
+  .pubs-years-label{ font-size:12px; font-weight:700;
+    color:#6B6560; margin-right:4px; }
   .pub-year-chip{ font-size:11px; font-weight:700; color:#6B6560; background:#F0EDE5; border:none;
     border-radius:9999px; padding:4px 7px; cursor:pointer; transition:background-color .15s, color .15s; }
   .pub-year-chip:hover{ background:#DFDBCE; color:#2E2D29; }
   .pub-year-chip.active{ background:var(--accent); color:#fff; }
   .pub-year-chip[hidden]{ display:none; }
   .pub-year-chip small{ font-weight:400; opacity:.6; margin-left:2px; }
-  .pub-year-all{ font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+  .pub-year-all{ font-size:12px; font-weight:700;
     color:var(--accent); border:1.5px solid var(--accent); background:rgba(var(--accent-rgb),.06);
     border-radius:9999px; padding:4px 10px; cursor:pointer; transition:background-color .15s, color .15s; }
   .pub-year-all:hover{ background:var(--accent); color:#fff; }
@@ -271,7 +267,7 @@
   .pubfig-fig{ background:#F5F4F0; aspect-ratio:3/2; overflow:hidden; }
   .pubfig-fig img{ width:100%; height:100%; object-fit:cover; display:block; }
   .pubfig-body{ padding:11px 14px 14px; }
-  .pubfig-year{ font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--accent); }
+  .pubfig-year{ font-size:12px; font-weight:700; color:var(--accent); }
   /* No line-clamp: a clamped title reads as an abbreviated one, and several of these run past
      four lines. The card grows to fit instead. */
   .pubfig-title{ font-family:'Source Serif 4',serif; font-weight:700; font-size:13px; line-height:1.3; margin-top:4px; }
@@ -309,6 +305,64 @@
      11px text). The existing dark variant gives 7.18:1. Matches nothing on rdrp,
      where no link-chip sits on tint-8 — kept on both pages so the CSS stays in sync. */
   .tint-8 .link-chip{ color:var(--accent-dark); }
+  /* ---- Design pass (Dec 2026). Mirrored in rdrp.html and bde.html, and the header
+     and footer parts in parents.html: edit them together. ---- */
+  /* Header lockup as live text, Stanford University over the program name. The old
+     image lockup set its tagline ~5px tall at header height, and on xl screens sat
+     beside a second "Stanford University". */
+  .lockup{ display:flex; flex-direction:column; min-width:0; line-height:1.1; color:#2E2D29; }
+  .lockup-su{ font-family:'Source Serif 4',serif; font-weight:700; font-size:12.5px; color:#8C1515; }
+  .lockup-name{ font-family:'Source Serif 4',serif; font-weight:500; font-size:14.5px; letter-spacing:-.01em; text-wrap:balance; }
+  @media (min-width:640px){ .lockup-name{ white-space:nowrap; } }
+  @media (min-width:1280px){ .lockup-su{ font-size:14px; } .lockup-name{ font-size:18px; } }
+  /* Hero: sized by its content (was a fixed 560px with the copy pinned to the top). The
+     blurb holds three lines from lg up so the two buttons stay level across the seam. */
+  .hero-pad{ padding-top:56px; padding-bottom:56px; }
+  @media (min-width:1024px){ .hero-pad{ padding-top:76px; padding-bottom:76px; } .hero-blurb{ min-height:4.875em; } }
+  /* The other program's half: a quiet tint of its own colour, not a dimmed copy. */
+  .other-ink{ color:var(--other-dark); }
+  .other-body{ color:#4D4F53; }
+  .other-btn{ background:var(--other); color:#fff; }
+  .other-btn:hover{ background:#2E2D29; color:#fff; }
+  .coin-label{ font-size:12px; font-weight:600; color:#fff; background:#2E2D29; border-radius:9999px; padding:4px 12px; }
+  /* Editorial feature columns: a rule and a heading, no tinted box or icon badge. */
+  .features{ display:grid; gap:32px 40px; margin-top:36px; }
+  @media (min-width:768px){ .features{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (min-width:768px){ .features.two{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 56px; } }
+  .feature{ border-top:2px solid var(--accent); padding-top:18px; }
+  .feature-title{ font-weight:800; font-size:19px; line-height:1.25; color:#2E2D29; }
+  .feature p.text-sm{ font-size:15.5px; line-height:1.6; color:#4D4F53; margin-top:8px; }
+  .flex > .link-chip + .link-chip{ margin-left:8px; }
+  .beta{ display:inline-block; vertical-align:middle; position:relative; top:-3px; margin-left:10px; font-size:12px; font-weight:700; line-height:1; color:var(--accent-dark); background:rgba(var(--accent-rgb),.1); border-radius:9999px; padding:5px 10px; }
+  .sub-h{ font-weight:700; font-size:17px; color:#2E2D29; margin-top:44px; }
+  /* ROAR figures: numbers on hairlines instead of icon tiles. */
+  .roar-tag{ margin-top:10px; font-size:17px; font-weight:600; line-height:1.45; color:rgba(255,255,255,.92); }
+  .stats{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 32px; }
+  .stat{ border-top:1px solid rgba(255,255,255,.32); padding-top:14px; }
+  .stat-num{ font-family:'Source Serif 4',serif; font-weight:700; font-size:clamp(28px,3vw,38px); line-height:1.05; letter-spacing:-.01em; }
+  .stat-label{ font-size:14px; line-height:1.4; color:rgba(255,255,255,.82); margin-top:6px; }
+  /* Publications share the page's left edge; the list keeps a readable measure. */
+  .pubs-body{ max-width:64rem; }
+  .pub-links{ display:flex; flex-wrap:wrap; column-gap:16px; row-gap:2px; margin-top:4px; }
+  @media (min-width:1280px){ #team-grid{ grid-template-columns:repeat(5,minmax(0,1fr)); } }
+  /* Media cards: 3:2 images, outlet and date as plain text, the newest eight shown. */
+  .media-img{ width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+  .media-meta{ font-size:12.5px; color:#6B6560; }
+  .media-meta b{ color:#2E2D29; font-weight:700; }
+  .media-more{ display:flex; justify-content:center; margin-top:28px; }
+  .media-more-btn{ font-weight:700; font-size:14px; color:#2E2D29; background:#fff; border:1.5px solid #2E2D29; border-radius:9999px; padding:10px 22px; cursor:pointer; transition:background-color .15s, color .15s; }
+  .media-more-btn:hover{ background:#2E2D29; color:#fff; }
+  .media-more-btn[hidden]{ display:none; }
+  /* Headings break into even lines instead of leaving one word on its own. */
+  h1, h2, h3{ text-wrap:balance; }
+  /* Footer brand: the header lockup, free to wrap in its narrow column. */
+  .lockup-foot .lockup-name{ white-space:normal; font-size:17px; }
+  .lockup-foot .lockup-su{ font-size:14px; }
+  /* Software cards: the picture sits beside the text from md up, cropped to the
+     text's height so it never leaves a gap under a shorter neighbour. */
+  .sw-pic{ display:block; position:relative; height:12rem; }
+  .sw-pic img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  @media (min-width:768px){ .sw-card{ display:flex; } .sw-pic{ width:18rem; flex-shrink:0; height:auto; } }
 </style>
 <!-- Compiled Tailwind. Must load AFTER the <style> above: the Play CDN it
      replaced injected its sheet there, so utilities win ties against the
@@ -322,9 +376,9 @@
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#DAD7CB]">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex items-center justify-between gap-6">
-      <a href="#top" class="flex items-center gap-2 min-w-0">
-        <span class="font-serif font-semibold hidden xl:block shrink-0" style="color:#8C1515; font-size:17px; letter-spacing:-0.01em;">Stanford University</span>
-        <img src="assets/logos/bde-banner.png" width="3110" height="828" alt="Brain Development &amp; Education Lab" class="w-auto h-7 sm:h-9 shrink-0" />
+      <a href="#top" class="lockup">
+        <span class="lockup-su">Stanford University</span>
+        <span class="lockup-name">Brain Development &amp; Education Lab</span>
       </a>
       <nav class="hidden lg:flex items-center gap-3 xl:gap-8 text-sm font-semibold text-[#4D4F53] whitespace-nowrap">
         <a href="#research" class="hover:text-[#2E2D29]">Research</a>
@@ -363,23 +417,21 @@
   <main id="main" tabindex="-1">
   <!-- Hero -->
   <section id="top" class="relative overflow-hidden">
-    <div class="grid lg:grid-cols-2 min-h-[560px]">
-      <div class="side-panel side-inactive relative flex items-start justify-center px-8 sm:px-14 pt-20 pb-16" style="background:linear-gradient(135deg,#8C1515 0%,#5c0f0f 100%);">
-        <p class="hidden lg:block lg:absolute lg:top-8 lg:right-1 text-[20px] font-bold uppercase tracking-[.08em] text-white/45">Yeatman</p>
-        <div class="max-w-md text-white text-center lg:text-right lg:items-end lg:flex lg:flex-col">
+    <div class="grid lg:grid-cols-2">
+      <div class="side-panel side-inactive relative flex items-start justify-center px-8 sm:px-14 hero-pad">
+        <div class="max-w-md other-ink text-center lg:text-right lg:items-end lg:flex lg:flex-col">
           <h2 class="font-black text-3xl sm:text-4xl mt-3 leading-tight">Reading &amp; Dyslexia<br/>Research Program</h2>
-          <p class="mt-4 text-white/85 leading-relaxed min-h-[80px] sm:min-h-[100px]">Understanding the factors that contribute to differences in how children learn to read.</p>
-          <a href="#publications" id="hero-pubs-rdrp" class="inline-block mt-5 bg-white text-[#8C1515] font-bold rounded-full px-6 py-3 text-sm hover:bg-[#2E2D29] hover:text-white transition-colors">Reading &amp; Dyslexia Research Program Publications ↓</a>
+          <p class="mt-4 other-body leading-relaxed hero-blurb">Understanding the factors that contribute to differences in how children learn to read.</p>
+          <a href="#publications" id="hero-pubs-rdrp" class="inline-block mt-5 other-btn font-bold rounded-full px-6 py-3 text-sm transition-colors">Publications ↓</a>
         </div>
       </div>
-      <div class="side-panel relative flex items-start justify-center px-8 sm:px-14 pt-20 pb-16" style="background:linear-gradient(135deg,#00596a 0%,#007C92 100%);">
-        <p class="hidden lg:block lg:absolute lg:top-8 lg:left-1 text-[20px] font-bold uppercase tracking-[.08em] text-white/45">Lab</p>
+      <div class="side-panel relative flex items-start justify-center px-8 sm:px-14 hero-pad" style="background:linear-gradient(135deg,#00596a 0%,#007C92 100%);">
         <div class="max-w-md text-white text-center lg:text-left">
           <h1 class="font-black text-3xl sm:text-4xl mt-3 leading-tight">Brain Development &amp;<br/>Education Lab</h1>
-          <p class="mt-4 text-white/85 leading-relaxed min-h-[80px] sm:min-h-[100px]">
+          <p class="mt-4 text-white/85 leading-relaxed hero-blurb">
             Our mission is to both use neuroscience as a tool for improving education, and use education as a tool for furthering our understanding of the brain.
           </p>
-          <a href="#publications" id="hero-pubs-bde" class="inline-block mt-5 bg-white text-[#007C92] font-bold rounded-full px-6 py-3 text-sm hover:bg-[#2E2D29] hover:text-white transition-colors">Brain Development &amp; Education Lab Publications ↓</a>
+          <a href="#publications" id="hero-pubs-bde" class="inline-block mt-5 bg-white text-[#007C92] font-bold rounded-full px-6 py-3 text-sm hover:bg-[#2E2D29] hover:text-white transition-colors">Publications ↓</a>
         </div>
       </div>
     </div>
@@ -391,14 +443,14 @@
             <div class="coin-face coin-back"><img src="assets/logos/bde-mark.png" width="400" height="400" alt="Brain Development &amp; Education Lab" /></div>
           </div>
         </button>
-        <span class="hidden xl:inline-block text-[11px] font-bold uppercase tracking-widest text-white bg-black/30 rounded-full px-3 py-1 backdrop-blur">Flip to Reading &amp; Dyslexia</span>
+        <span class="hidden xl:inline-block coin-label">Flip to Reading &amp; Dyslexia</span>
       </div>
     </div>
   </section>
 
   <!-- Research focus: real, current, funded projects -->
   <section id="research" class="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-16">
-    <h2 class="font-black text-3xl">Lab Mission</h2>
+    <h2 class="font-black text-3xl">Lab mission</h2>
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch mt-4">
       <p class="section-lead">The overarching goal of our research is to understand the interplay between brain development, education, and learning outcomes — specifically in reading. By combining multimodal neuroimaging with tightly controlled educational interventions, we study how a child's unique pattern of brain development predisposes them to succeed or struggle in a given education program. Education personalized to an individual's neurobiology is a long-term vision and our immediate goal is to inspire a <a href="#publications" data-pub-doi="10.1111/mbe.70017" class="prose-link">virtuous cycle between education and neuroscience</a>. Research at the intersection of these two disciplines can propel new discoveries regarding how experience sculpts brain development and, hopefully, offer insights into learning differences that are applicable in the classroom.</p>
       <figure class="cycle" tabindex="0">
@@ -445,10 +497,9 @@
       </figure>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-6 mt-8">
-      <div class="rounded-3xl tint-8 p-8">
-        <div class="w-10 h-10 rounded-full tint-14 flex items-center justify-center mb-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"></polyline></svg></div>
-        <h3 class="font-black text-xl">Plasticity &amp; Learning</h3>
+    <div class="features two">
+      <div class="feature">
+        <h3 class="feature-title">Plasticity &amp; learning</h3>
         <p class="text-sm text-[#4D4F53] mt-3">We combine state-of-the-art neuroimaging with intensive reading-intervention programs to understand how education sculpts the brain's reading circuitry. Our work has shown that a targeted intervention drives rapid, large-scale changes in white matter tissue properties that track a child's learning in real time — and we're now working to predict a child's learning trajectory from the structure of their reading circuitry, and to understand the long-term effects of that plasticity.</p>
         <p class="text-xs text-[#6B6560] mt-4">Funded by NIH NICHD R01HD095861, 2019–2025 · <a href="https://clinicaltrials.gov/study/NCT04323488" target="_blank" rel="noopener" class="link-chip">NCT04323488</a></p>
         <div class="flex flex-wrap gap-2 mt-3">
@@ -459,9 +510,8 @@
         </div>
       </div>
 
-      <div class="rounded-3xl tint-8 p-8">
-        <div class="w-10 h-10 rounded-full tint-14 flex items-center justify-center mb-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><polygon points="12 3 3 8 12 13 21 8 12 3"></polygon><polyline points="3 13 12 18 21 13"></polyline></svg></div>
-        <h3 class="font-black text-xl">Mechanisms of Learning Differences</h3>
+      <div class="feature">
+        <h3 class="feature-title">Mechanisms of learning differences</h3>
         <p class="text-sm text-[#4D4F53] mt-3">Rather than treating dyslexia as a single, homogeneous condition, we conceptualize it as the interaction between a combination of risk and protective factors — a multifactorial model. The long-term goal is to identify the mechanisms underlying an individual child's struggles, elucidate useful accommodations, and predict the optimal approach to education and intervention for that child.</p>
         <p class="text-xs text-[#6B6560] mt-4">Currently funded by NIH NICHD R01HD116845, 2025–2030</p>
         <div class="flex flex-wrap gap-2 mt-3">
@@ -471,9 +521,8 @@
         </div>
       </div>
 
-      <div class="rounded-3xl tint-8 p-8">
-        <div class="w-10 h-10 rounded-full tint-14 flex items-center justify-center mb-3"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><circle cx="9.20" cy="9.20" r="4.90"></circle><path d="M9.20 4.30 9.20 3.05M12.66 5.74 13.55 4.85M14.10 9.20 15.35 9.20M12.66 12.66 13.55 13.55M9.20 14.10 9.20 15.35M5.74 12.66 4.85 13.55M4.30 9.20 3.05 9.20M5.74 5.74 4.85 4.85"></path><circle cx="9.20" cy="9.20" r="1.50" fill="currentColor" stroke="none"></circle><circle cx="16.60" cy="16.40" r="3.20"></circle><path d="M17.80 13.43 18.25 12.32M19.77 15.95 20.96 15.79M18.57 18.92 19.31 19.87M15.40 19.37 14.95 20.48M13.43 16.85 12.24 17.01M14.63 13.88 13.89 12.93"></path><circle cx="16.60" cy="16.40" r="1.10" fill="currentColor" stroke="none"></circle></svg></div>
-        <h3 class="font-black text-xl">Quantitative Models of the Reading Circuitry</h3>
+      <div class="feature">
+        <h3 class="feature-title">Quantitative models of the reading circuitry</h3>
         <p class="text-sm text-[#4D4F53] mt-3">How does the literate brain recognize a word? We introduced the first computational model of the computations performed by word-selective visual cortex, then extended it to explain a striking fact about reading: the brain can only recognize a single word at a time, with attention acting as a gating mechanism. We continue to formalize these models and apply them to individual differences in learning.</p>
         <div class="flex flex-wrap gap-2 mt-4">
           <a href="https://doi.org/10.1016/j.cub.2023.02.042" target="_blank" rel="noopener" class="link-chip">White 2023</a>
@@ -483,9 +532,8 @@
         </div>
       </div>
 
-      <div class="rounded-3xl tint-8 p-8">
-        <div class="w-10 h-10 rounded-full tint-14 flex items-center justify-center mb-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><path d="M20 11a8.1 8.1 0 0 0-15.5-2"></path><path d="M4 5v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2"></path><path d="M20 19v-4h-4"></path></svg></div>
-        <h3 class="font-black text-xl">Research-Practice Partnerships</h3>
+      <div class="feature">
+        <h3 class="feature-title">Research-practice partnerships</h3>
         <p class="text-sm text-[#4D4F53] mt-3">Our lab has research <a href="https://roar.stanford.edu/technical/intro-norms.html#sec-school-map" target="_blank" rel="noopener" class="prose-link">partnerships with thousands of schools around the country</a> representing a <a href="https://roar.stanford.edu/technical/intro.html#sec-mission" target="_blank" rel="noopener" class="prose-link">commitment to building bridges between research and practice</a>. Rather than a one-way street from the lab to society, we envision our partnerships as a virtuous cycle — implementing <a href="https://roar.stanford.edu" target="_blank" rel="noopener" class="prose-link">ROAR</a> brings the cutting-edge of assessment research to the classroom and keeps our research grounded in real-world problems, while what we learn from those partnerships feeds back into the science.</p>
         <div class="flex flex-wrap gap-2 mt-3">
           <a href="https://doi.org/10.3389/fpsyg.2026.1826045" target="_blank" rel="noopener" class="link-chip">Siebert 2026</a>
@@ -499,34 +547,36 @@
 
   <!-- Publications (shared) -->
   <section id="publications" class="border-t border-[#DAD7CB] bg-[#FAF9F6]">
-    <div class="max-w-5xl mx-auto px-6 lg:px-10 py-16">
-      <h2 class="font-black text-3xl">Yeatman Lab Publications</h2>
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+      <h2 class="font-black text-3xl">Publications</h2>
       <div class="relative mt-8">
         <div id="pubfig-strip" class="pubfig-strip"></div>
         <button id="pubfig-prev" class="pubfig-arrow pubfig-arrow-prev" aria-label="Scroll figures left">&lsaquo;</button>
         <button id="pubfig-next" class="pubfig-arrow pubfig-arrow-next" aria-label="Scroll figures right">&rsaquo;</button>
       </div>
       <div class="pubfig-rail" aria-hidden="true"><div id="pubfig-rail-thumb" class="pubfig-rail-thumb"></div></div>
+      <div class="pubs-body">
       <div id="pubs-stats" class="flex flex-wrap gap-8 mt-6 mb-4"></div>
       <div id="pubs-filters" class="flex flex-wrap gap-2 mb-6"></div>
       <div id="pubs-years" class="pubs-years"></div>
       <div id="pubs-list"></div>
+      </div>
     </div>
   </section>
 
   <!-- Team (shared) -->
   <section id="team" class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-    <h2 class="font-black text-3xl">Meet the Lab</h2>
+    <h2 class="font-black text-3xl">People</h2>
     <div id="team-filters" class="flex flex-wrap gap-2 mt-6"></div>
     <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8"></div>
 
-    <h3 class="font-bold text-lg text-[#6B6560] mt-16">Lab Alumni</h3>
+    <h3 class="font-bold text-lg text-[#6B6560] mt-16">Alumni</h3>
     <div id="alumni-grid" class="grid sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-6"></div>
   </section>
 
   <!-- Software -->
   <section id="software" class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-    <h2 class="font-black text-3xl">Open-Source Software</h2>
+    <h2 class="font-black text-3xl">Open-source software</h2>
     <p class="text-[#4D4F53] mt-2 max-w-3xl">All of our software is developed under a collaborative open-source model and released on GitHub under an unrestrictive license, in service of the broader scientific community. Code and data to reproduce every published finding from the lab is released alongside the paper. Several of our packages are in active use by hundreds of researchers and clinicians.</p>
 
     <div class="mt-8 rounded-3xl tint-8 p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
@@ -534,33 +584,25 @@
       <p class="text-sm text-[#4D4F53]">Three of these tools form a pipeline: <strong>pyAFQ</strong> turns raw diffusion MRI scans into automatically-identified white matter tracts, <strong>AFQ-Browser</strong> turns those results into an interactive website, and <strong>AFQ-Insight</strong> applies statistical learning to find which tract properties matter. <strong>Swipes for Science</strong> is a separate project for crowdsourcing quality control on imaging data.</p>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-6 mt-6 items-start">
-      <div class="rounded-3xl bg-white shadow-md overflow-hidden">
-        <a href="https://tractometry.org/pyAFQ/" target="_blank" rel="noopener">
-          <img src="assets/figures/pyafq-tractography.jpg" width="700" height="631" alt="pyAFQ: a colorized tractography rendering of major white matter tracts" class="w-full h-40 object-cover" loading="lazy" />
-        </a>
-        <div class="p-8">
+    <div class="sw-card mt-6 rounded-3xl bg-white border border-[#DAD7CB] overflow-hidden">
+      <a href="https://tractometry.org/pyAFQ/" target="_blank" rel="noopener" class="sw-pic">
+        <img src="assets/figures/pyafq-tractography.jpg" width="700" height="631" alt="pyAFQ: a colorized tractography rendering of major white matter tracts" loading="lazy" />
+      </a>
+      <div class="p-6 sm:p-8 min-w-0">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
           <h3 class="font-serif font-bold text-xl">pyAFQ</h3>
-          <p class="text-sm text-[#4D4F53] mt-2">Automated Fiber Quantification in Python — an open-source, automated pipeline for brain tractometry, from raw diffusion MRI data (BIDS-compliant or not) through white matter tract identification and tissue-property quantification.</p>
-          <div class="flex flex-wrap gap-2 mt-4">
+          <div class="flex flex-wrap gap-2">
             <a href="https://github.com/tractometry/pyAFQ" target="_blank" rel="noopener" class="link-chip">GitHub</a>
             <a href="https://tractometry.org/pyAFQ/" target="_blank" rel="noopener" class="link-chip">Documentation &amp; Tutorials</a>
           </div>
-          <p class="text-xs text-[#6B6560] mt-4">Cite: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12373284/" target="_blank" rel="noopener" class="prose-link">Kruper et al., 2025, PLoS Comp. Biology</a> · <a href="https://doi.org/10.52294/e6198273-b8e3-4b63-babb-6e6b0da10669" target="_blank" rel="noopener" class="prose-link">Kruper et al., 2021, Aperture</a></p>
         </div>
-      </div>
-      <div class="rounded-3xl bg-white shadow-md p-8">
-        <h3 class="font-serif font-bold text-xl">AFQ-Insight</h3>
-        <p class="text-sm text-[#4D4F53] mt-2">Statistical learning for tractometry data — applies machine learning and multidimensional statistics to pyAFQ output, helping researchers find which tract properties actually predict reading, cognition, or clinical outcomes.</p>
-        <div class="flex flex-wrap gap-2 mt-4">
-          <a href="https://github.com/tractometry/AFQ-Insight" target="_blank" rel="noopener" class="link-chip">GitHub</a>
-          <a href="https://tractometry.org/AFQ-Insight/" target="_blank" rel="noopener" class="link-chip">Documentation</a>
-        </div>
+        <p class="text-sm text-[#4D4F53] mt-2 max-w-3xl">Automated Fiber Quantification in Python — an open-source, automated pipeline for brain tractometry, from raw diffusion MRI data (BIDS-compliant or not) through white matter tract identification and tissue-property quantification.</p>
+        <p class="text-xs text-[#6B6560] mt-4">Cite: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12373284/" target="_blank" rel="noopener" class="prose-link">Kruper et al., 2025, PLoS Comp. Biology</a> · <a href="https://doi.org/10.52294/e6198273-b8e3-4b63-babb-6e6b0da10669" target="_blank" rel="noopener" class="prose-link">Kruper et al., 2021, Aperture</a></p>
       </div>
     </div>
 
     <!-- AFQ-Browser live demo -->
-    <div class="mt-6 rounded-3xl bg-white shadow-md p-6 sm:p-8">
+    <div class="mt-6 rounded-3xl bg-white border border-[#DAD7CB] p-6 sm:p-8">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
         <h3 class="font-serif font-bold text-xl">AFQ-Browser — live demo</h3>
         <div class="flex flex-wrap gap-2">
@@ -575,8 +617,21 @@
       <p class="md:hidden mt-3 text-xs text-[#6B6560]">This demo is interactive and works best on a larger screen — use "Open full screen" above.</p>
     </div>
 
+    <!-- AFQ-Insight -->
+    <div class="mt-6 rounded-3xl bg-white border border-[#DAD7CB] p-6 sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h3 class="font-serif font-bold text-xl">AFQ-Insight</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://github.com/tractometry/AFQ-Insight" target="_blank" rel="noopener" class="link-chip">GitHub</a>
+          <a href="https://tractometry.org/AFQ-Insight/" target="_blank" rel="noopener" class="link-chip">Documentation</a>
+        </div>
+      </div>
+      <p class="text-sm text-[#4D4F53] mt-2 max-w-3xl">Statistical learning for tractometry data — applies machine learning and multidimensional statistics to pyAFQ output, helping researchers find which tract properties actually predict reading, cognition, or clinical outcomes.</p>
+      <p class="text-xs text-[#6B6560] mt-4">Cite: <a href="https://doi.org/10.1371/journal.pcbi.1009136" target="_blank" rel="noopener" class="prose-link">Richie-Halford et al., 2021, PLoS Comp. Biology</a></p>
+    </div>
+
     <!-- Swipes for Science mini demo -->
-    <div class="mt-6 rounded-3xl bg-white shadow-md p-6 sm:p-8">
+    <div class="mt-6 rounded-3xl bg-white border border-[#DAD7CB] p-6 sm:p-8">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
         <h3 class="font-serif font-bold text-xl">Swipes for Science</h3>
         <a href="https://github.com/yeatmanlab/SwipesForScience" target="_blank" rel="noopener" class="link-chip">GitHub</a>
@@ -585,7 +640,7 @@
       <div class="mt-6 grid md:grid-cols-2 gap-6">
         <div>
           <div class="flex items-baseline justify-between gap-2 mb-2">
-            <p class="text-xs font-bold uppercase tracking-widest text-[#6B6560]">Try the swipe demo</p>
+            <p class="text-sm font-bold text-[#2E2D29]">Try the swipe demo</p>
             <a href="https://braindr.us/" target="_blank" rel="noopener" class="link-chip">Open full screen ↗</a>
           </div>
           <div class="rounded-2xl border border-[#EDE9E0] flex flex-col items-center justify-center gap-5" style="height:420px">
@@ -599,7 +654,7 @@
         </div>
         <div>
           <div class="flex items-baseline justify-between gap-2 mb-2">
-            <p class="text-xs font-bold uppercase tracking-widest text-[#6B6560]">Braindr's live leaderboard</p>
+            <p class="text-sm font-bold text-[#2E2D29]">Braindr's live leaderboard</p>
             <a href="https://braindr.us/#/leaderboard" target="_blank" rel="noopener" class="link-chip">Open full screen ↗</a>
           </div>
           <div class="hidden sm:block rounded-2xl overflow-hidden border border-[#EDE9E0]" style="height:420px">
@@ -615,29 +670,25 @@
   <section id="roar" class="max-w-7xl mx-auto px-6 lg:px-10 py-16 border-t border-[#DAD7CB]">
     <div class="rounded-[2rem] accent-bg text-white p-8 sm:p-12 grid lg:grid-cols-2 gap-10 items-center">
       <div>
-        <p class="text-xs font-bold uppercase tracking-widest text-white/70">Building bridges from the lab to the classroom and back — inspiring a virtuous cycle between research and practice</p>
-        <h2 class="font-black text-3xl mt-3">ROAR — Rapid Online Assessment of Reading</h2>
+        <h2 class="font-black text-3xl">ROAR — Rapid Online Assessment of Reading</h2>
+        <p class="roar-tag">Building bridges from the lab to the classroom and back, inspiring a virtuous cycle between research and practice.</p>
         <p class="mt-4 text-white/85 leading-relaxed">A fully automated, online assessment platform grounded in our ongoing research. Rostered in 2,500+ schools and community organizations across 39 states — including as one of California's four approved dyslexia screening tools — with real-time score reports for teachers and no test administrator required.</p>
         <a href="https://roar.stanford.edu" class="inline-block mt-6 bg-white text-[#2E2D29] font-bold rounded-full px-6 py-3 text-sm hover:bg-[#2E2D29] hover:text-white transition-colors">Visit roar.stanford.edu ↗</a>
       </div>
-      <div class="grid grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-white/10 p-6 text-center flex flex-col items-center">
-          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center mb-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path></svg></div>
-          <div class="text-3xl font-black">239,000+</div><div class="text-xs text-white/70 mt-1">Students assessed</div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">239,000+</div><div class="stat-label">Students assessed</div>
         </div>
-        <div class="rounded-2xl bg-white/10 p-6 text-center flex flex-col items-center">
-          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center mb-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg></div>
-          <div class="text-3xl font-black">39</div><div class="text-xs text-white/70 mt-1">States</div>
+        <div class="stat">
+          <div class="stat-num">39</div><div class="stat-label">States</div>
         </div>
-        <div class="rounded-2xl bg-white/10 p-6 text-center flex flex-col items-center">
-          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center mb-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-5 8 5v11"></path><path d="M4 21h16"></path><path d="M9 21v-6h6v6"></path></svg></div>
-          <div class="text-3xl font-black">2,542</div><div class="text-xs text-white/70 mt-1">Schools &amp; orgs</div>
+        <div class="stat">
+          <div class="stat-num">2,542</div><div class="stat-label">Schools &amp; orgs</div>
         </div>
-        <div class="rounded-2xl bg-white/10 p-6 text-center flex flex-col items-center">
-          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center mb-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg></div>
-          <div class="text-3xl font-black">5–20 minutes</div><div class="text-xs text-white/70 mt-1">Per screening depending on suite of measures</div>
+        <div class="stat">
+          <div class="stat-num">5–20 minutes</div><div class="stat-label">Per screening depending on suite of measures</div>
         </div>
-        <p class="col-span-2 text-xs text-white">Figures from ROAR's <a href="https://roar.stanford.edu/technical/intro-norms.html" target="_blank" rel="noopener" class="underline">norming &amp; technical documentation ↗</a></p>
+        <p class="col-span-2 text-xs text-white/85">Figures from ROAR's <a href="https://roar.stanford.edu/technical/intro-norms.html" target="_blank" rel="noopener" class="underline">norming &amp; technical documentation ↗</a></p>
       </div>
     </div>
   </section>
@@ -646,7 +697,7 @@
   <!-- Media (shared) -->
   <section id="media" class="border-t border-[#DAD7CB]">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-      <h2 class="font-black text-3xl">In the Media</h2>
+      <h2 class="font-black text-3xl">In the media</h2>
       <div id="media-filters" class="flex flex-wrap gap-2 mt-6"></div>
       <div id="media-list" class="mt-6"></div>
     </div>
@@ -655,11 +706,11 @@
   <!-- Get involved -->
   <section id="involved" class="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid md:grid-cols-2 gap-8">
     <div class="rounded-3xl tint-8 p-8">
-      <h3 class="font-black text-2xl">Join the Lab</h3>
+      <h3 class="font-black text-2xl">Join the lab</h3>
       <p class="mt-3 text-[#4D4F53]">We're an interdisciplinary team spanning education, pediatrics, psychology, neuroscience, and engineering — with openings for postdocs, students, and research staff. Open positions are coming soon.</p>
     </div>
     <div class="rounded-3xl bg-[#F5F4F0] p-8">
-      <h3 class="font-black text-2xl">Participate in Research</h3>
+      <h3 class="font-black text-2xl">Participate in research</h3>
       <p class="mt-3 text-[#4D4F53]">Families, schools, and adult readers help drive our work.</p>
       <a href="https://dyslexia.stanford.edu/#involved" class="inline-block mt-5 font-bold rounded-full px-6 py-3 text-sm border-2 border-[#2E2D29] hover:bg-[#2E2D29] hover:text-white transition-colors">Sign up on the Reading &amp; Dyslexia Research Program page →</a>
     </div>
@@ -671,12 +722,12 @@
   <footer class="border-t border-[#DAD7CB]">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm text-[#4D4F53]">
       <div>
-        <img src="assets/logos/bde-banner.png" alt="Brain Development &amp; Education Lab" width="180" height="48" class="w-auto h-12 mb-3" loading="lazy" decoding="async" />
-        <p class="text-[#6B6560]">Brain Development &amp; Education Lab<br/>Yeatman Lab, Stanford University</p>
+        <a href="#top" class="lockup lockup-foot"><span class="lockup-su">Stanford University</span><span class="lockup-name">Brain Development &amp; Education Lab</span></a>
+        <p class="text-[#6B6560] mt-3">Yeatman Lab</p>
       </div>
       <div>
         <div class="font-bold text-[#2E2D29] mb-3">Visit</div>
-        <p class="text-[#6B6560]"><a href="https://ed.stanford.edu/news/stanford-graduate-school-education-kicks-new-academic-year-remodeled-space" target="_blank" rel="noopener" class="hover:text-[#2E2D29] hover:underline">Angela Nomellini &amp; Ken Olivier (ANKO) Building ↗</a><br/>485 Lasuen Mall<br/>Stanford, CA 94305</p>
+        <p class="text-[#6B6560]"><a href="https://ed.stanford.edu/news/stanford-graduate-school-education-kicks-new-academic-year-remodeled-space" target="_blank" rel="noopener" class="hover:text-[#2E2D29] hover:underline">Angela Nomellini &amp; Ken Olivier (ANKO)&nbsp;Building&nbsp;↗</a><br/>485 Lasuen Mall<br/>Stanford, CA 94305</p>
       </div>
       <div>
         <div class="font-bold text-[#2E2D29] mb-3">Explore</div>
@@ -695,7 +746,7 @@
       </div>
     </div>
     <div class="border-t border-[#DAD7CB] py-8 max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="text-xs font-bold uppercase tracking-widest text-[#6B6560] mb-4">Yeatman Lab Affiliations</div>
+      <div class="font-bold text-[#2E2D29] mb-4">Affiliations</div>
       <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
         <a href="https://med.stanford.edu/dbpeds.html" target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity" title="Division of Developmental & Behavioral Pediatrics, Stanford School of Medicine"><img src="assets/logos/affiliations/stanford-medicine.svg" width="170" height="45" alt="Stanford School of Medicine" class="w-auto h-6" loading="lazy" decoding="async" /></a>
         <a href="https://ed.stanford.edu/" target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity"><img src="assets/logos/affiliations/gse.png" width="438" height="50" alt="Stanford Graduate School of Education" class="w-auto h-6" loading="lazy" decoding="async" /></a>
@@ -710,7 +761,7 @@
   </footer>
 
   <script src="shared-data.js?v=73"></script>
-  <script src="site.js?v=84"></script>
+  <script src="site.js?v=85"></script>
   <script>initSite('bde', 'https://dyslexia.stanford.edu/');</script>
 </body>
 </html>

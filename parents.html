@@ -58,6 +58,14 @@
     padding:10px 18px; font-weight:700; font-size:14px; border-radius:0 0 10px 0;
     transform:translateY(-130%); transition:transform .15s ease; }
   .skip-link:focus{ transform:translateY(0); outline:3px solid #fff; outline-offset:-5px; }
+  /* Header lockup (design pass, Dec 2026) — same rules as rdrp.html / bde.html. */
+  .lockup{ display:flex; flex-direction:column; min-width:0; line-height:1.1; color:#2E2D29; }
+  .lockup-su{ font-family:'Source Serif 4',serif; font-weight:700; font-size:12.5px; color:#8C1515; }
+  .lockup-name{ font-family:'Source Serif 4',serif; font-weight:500; font-size:14.5px; letter-spacing:-.01em; text-wrap:balance; }
+  @media (min-width:640px){ .lockup-name{ white-space:nowrap; } }
+  @media (min-width:1280px){ .lockup-su{ font-size:14px; } .lockup-name{ font-size:18px; } }
+  .lockup-foot .lockup-name{ white-space:normal; font-size:17px; }
+  .lockup-foot .lockup-su{ font-size:14px; }
 </style>
 <!-- Compiled Tailwind. Must load AFTER the <style> above: the Play CDN it
      replaced injected its sheet there, so utilities win ties against the
@@ -71,9 +79,9 @@
   <!-- Header — same shell as rdrp.html, but the section links point back to that page -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#DAD7CB]">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex items-center justify-between gap-6">
-      <a href="rdrp.html" class="flex items-center gap-2 min-w-0">
-        <span class="font-serif font-semibold hidden xl:block shrink-0" style="color:#8C1515; font-size:17px; letter-spacing:-0.01em;">Stanford University</span>
-        <img src="assets/logos/rdrp-seal.png" width="1896" height="353" alt="Reading &amp; Dyslexia Research Program" class="w-auto h-7 sm:h-9 shrink-0" />
+      <a href="rdrp.html" class="lockup">
+        <span class="lockup-su">Stanford University</span>
+        <span class="lockup-name">Reading &amp; Dyslexia Research Program</span>
       </a>
       <nav class="hidden lg:flex items-center gap-3 xl:gap-8 text-sm font-semibold text-[#4D4F53] whitespace-nowrap">
         <a href="rdrp.html#roar" class="hover:text-[#2E2D29]">ROAR</a>
@@ -211,12 +219,12 @@
   <footer class="border-t border-[#DAD7CB]">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm text-[#4D4F53]">
       <div>
-        <img src="assets/logos/rdrp-seal.png" alt="Reading &amp; Dyslexia Research Program" width="258" height="48" class="w-auto h-12 mb-3" loading="lazy" decoding="async" />
-        <p class="text-[#6B6560]">Reading &amp; Dyslexia Research Program<br/>Yeatman Lab, Stanford University</p>
+        <a href="rdrp.html" class="lockup lockup-foot"><span class="lockup-su">Stanford University</span><span class="lockup-name">Reading &amp; Dyslexia Research Program</span></a>
+        <p class="text-[#6B6560] mt-3">Yeatman Lab</p>
       </div>
       <div>
         <div class="font-bold text-[#2E2D29] mb-3">Visit</div>
-        <p class="text-[#6B6560]"><a href="https://ed.stanford.edu/news/stanford-graduate-school-education-kicks-new-academic-year-remodeled-space" target="_blank" rel="noopener" class="hover:text-[#2E2D29] hover:underline">Angela Nomellini &amp; Ken Olivier (ANKO) Building ↗</a><br/>485 Lasuen Mall<br/>Stanford, CA 94305</p>
+        <p class="text-[#6B6560]"><a href="https://ed.stanford.edu/news/stanford-graduate-school-education-kicks-new-academic-year-remodeled-space" target="_blank" rel="noopener" class="hover:text-[#2E2D29] hover:underline">Angela Nomellini &amp; Ken Olivier (ANKO)&nbsp;Building&nbsp;↗</a><br/>485 Lasuen Mall<br/>Stanford, CA 94305</p>
       </div>
       <div>
         <div class="font-bold text-[#2E2D29] mb-3">Explore</div>
@@ -236,7 +244,7 @@
       </div>
     </div>
     <div class="border-t border-[#DAD7CB] py-8 max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="text-xs font-bold uppercase tracking-widest text-[#6B6560] mb-4">Yeatman Lab Affiliations</div>
+      <div class="font-bold text-[#2E2D29] mb-4">Affiliations</div>
       <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
         <a href="https://med.stanford.edu/dbpeds.html" target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity" title="Division of Developmental & Behavioral Pediatrics, Stanford School of Medicine"><img src="assets/logos/affiliations/stanford-medicine.svg" width="170" height="45" alt="Stanford School of Medicine" class="w-auto h-6" loading="lazy" decoding="async" /></a>
         <a href="https://ed.stanford.edu/" target="_blank" rel="noopener" class="opacity-80 hover:opacity-100 transition-opacity"><img src="assets/logos/affiliations/gse.png" width="438" height="50" alt="Stanford Graduate School of Education" class="w-auto h-6" loading="lazy" decoding="async" /></a>
@@ -251,7 +259,7 @@
   </footer>
 
   <!-- Only the mobile nav needs scripting here; nothing on this page is data-driven. -->
-  <script src="site.js?v=84"></script>
+  <script src="site.js?v=85"></script>
   <script>setupMobileNav();</script>
 </body>
 </html>

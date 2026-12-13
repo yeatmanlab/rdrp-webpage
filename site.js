@@ -175,7 +175,7 @@ function buildTeamExpandHtml(p) {
   const pubs = recentPublicationsFor(p.pubMatch);
   let pubsHtml = '';
   if (pubs.length) {
-    pubsHtml = '<div class="team-expand-pubs"><div class="team-expand-pubs-title">Recent Publications</div><ul>' +
+    pubsHtml = '<div class="team-expand-pubs"><div class="team-expand-pubs-title">Recent publications</div><ul>' +
       pubs.map(function (pub) {
         const link = pub.url || pub.scholarUrl || pub.pubmedUrl;
         const text = escapeHtml(pub.text.length > 130 ? pub.text.slice(0, 127) + '…' : pub.text);
@@ -316,7 +316,7 @@ function renderPublications() {
       const citationHtml = primaryLink
         ? '<a href="' + primaryLink + '" target="_blank" rel="noopener" class="hover:underline">' + escapeHtml(p.text) + '</a>'
         : escapeHtml(p.text);
-      li.innerHTML = citationHtml + ' ' + badge + '<div class="mt-1 flex flex-wrap gap-2">' + links + '</div>' + buildPubCardHtml(p);
+      li.innerHTML = citationHtml + ' ' + badge + '<div class="pub-links">' + links + '</div>' + buildPubCardHtml(p);
       list.appendChild(li);
       positionPubCardOnHover(li);
     });
@@ -865,11 +865,8 @@ function renderMedia() {
       if (!btn) return;
       filterBar.querySelectorAll('.filter-pill').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      const tag = btn.dataset.tag;
-      container.querySelectorAll('.media-card').forEach(function (card) {
-        const show = tag === 'all' || (card.dataset.tags || '').split('|').indexOf(tag) !== -1;
-        card.style.display = show ? '' : 'none';
-      });
+      mediaTag = btn.dataset.tag;
+      applyMediaView(container);
     });
   }
 
@@ -881,20 +878,49 @@ function renderMedia() {
     a.className = 'media-card block rounded-2xl border border-[#DAD7CB] overflow-hidden hover:shadow-md transition-shadow bg-white';
     a.dataset.tags = (m.tags || []).join('|');
     const mediaHtml = m.image
-      ? '<img src="' + m.image + '" alt="" class="w-full aspect-square object-cover" loading="lazy" />'
-      : '<div class="w-full aspect-square tint-14 flex items-center justify-center accent-text">' + MEDIA_FALLBACK_ICON + '</div>';
-    const tagsHtml = (m.tags || []).map(function (t) {
-      return '<span class="media-tag">' + escapeHtml(t) + '</span>';
-    }).join('');
+      ? '<img src="' + m.image + '" alt="" class="media-img" loading="lazy" />'
+      : '<div class="media-img tint-14 flex items-center justify-center accent-text">' + MEDIA_FALLBACK_ICON + '</div>';
+    // Outlet and date as plain text; the topic tags live only in the filter row above.
     a.innerHTML =
       mediaHtml +
       '<div class="p-3">' +
-      '<p class="text-[10px] text-[#6B6560] uppercase tracking-wide font-bold">' + escapeHtml(m.outlet) + ' · ' + escapeHtml(m.date) + '</p>' +
+      '<p class="media-meta"><b>' + escapeHtml(m.outlet) + '</b>, ' + escapeHtml(m.date) + '</p>' +
       '<p class="font-semibold text-[13px] mt-1 leading-snug">' + escapeHtml(m.title) + '</p>' +
-      '<div class="flex flex-wrap gap-1 mt-2">' + tagsHtml + '</div>' +
       '</div>';
     container.appendChild(a);
   });
+
+  // Newest MEDIA_INITIAL stories first; the rest behind one button. All 26 at once ran
+  // the section to ~4,200px, the longest on either page.
+  const moreWrap = document.createElement('div');
+  moreWrap.className = 'media-more';
+  moreWrap.innerHTML = '<button type="button" class="media-more-btn"></button>';
+  container.after(moreWrap);
+  const moreBtn = moreWrap.firstChild;
+  moreBtn.addEventListener('click', function () {
+    mediaExpanded = !mediaExpanded;
+    applyMediaView(container);
+    if (!mediaExpanded) document.getElementById('media').scrollIntoView({ block: 'start' });
+  });
+  applyMediaView(container);
+}
+
+const MEDIA_INITIAL = 8;
+let mediaExpanded = false;
+let mediaTag = 'all';
+function applyMediaView(container) {
+  let total = 0, shown = 0;
+  container.querySelectorAll('.media-card').forEach(function (card) {
+    const match = mediaTag === 'all' || (card.dataset.tags || '').split('|').indexOf(mediaTag) !== -1;
+    if (match) total++;
+    const show = match && (mediaExpanded || shown < MEDIA_INITIAL);
+    if (show) shown++;
+    card.style.display = show ? '' : 'none';
+  });
+  const btn = container.parentNode.querySelector('.media-more-btn');
+  if (!btn) return;
+  btn.hidden = total <= MEDIA_INITIAL;
+  btn.textContent = mediaExpanded ? 'Show fewer' : 'Show all ' + total + ' stories';
 }
 
 function setupCoin(currentView, otherPageUrl) {

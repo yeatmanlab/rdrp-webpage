@@ -313,12 +313,13 @@ across the nav links.
 
 Fix is one class. Any image with a height utility and no width utility gets `w-auto`,
 which is author-level `width:auto` and outranks the hint; width then comes from the
-attribute-derived aspect ratio. 21 images needed it (header lockups, footer lockups,
-affiliation logos). Images sized with `w-full`, `w-32 h-32`, or `aspect-square` were
+attribute-derived aspect ratio. 21 images needed it at the time (header and footer
+lockups, affiliation logos). The lockups became live text in the Dec 2026 design pass,
+so today it is the affiliation logos. Images sized with `w-full`, `w-32 h-32`, or `aspect-square` were
 never affected because author CSS already set a width.
 
-`loading="lazy"` is on everything except 8 above-the-fold images — the three header
-lockups, the two hero coin faces per page, and Jason's portrait — since lazy-loading
+`loading="lazy"` is on everything except 5 above-the-fold images — the two hero coin
+faces per page and Jason's portrait — since lazy-loading
 the LCP element delays it. Lazy does work inside the horizontal ROAR@Home scroller;
 verified by a pixel-identical 390px screenshot diff.
 
@@ -439,10 +440,9 @@ exception:
 - `#7F7776` was 4.37:1 on white / 4.15:1 on cream. Replaced with the palette's existing
   `#6B6560` (5.74 / 5.46), which also removes a redundant near-duplicate gray. It was
   only used 7 times, all in yeatman.html.
-- **Still failing:** teal accent `#007C92` on teal `tint-8` is **4.40:1**. That is the
-  `.link-chip` on bde's project cards — 11px/700, which does not qualify as large text,
-  so it misses AA by 0.1. Fixing it means darkening the brand teal (≈`#00697A`), which
-  is a brand decision, not a code one. Maroon has no equivalent problem (8.12:1).
+- Teal accent `#007C92` on teal `tint-8` is only **4.40:1**, so `.tint-8 .link-chip`
+  uses `--accent-dark` (7.18:1). Since the Dec 2026 design pass no chip sits on a tinted
+  card, but the rule stays in case one returns. Maroon has no equivalent problem (8.12:1).
 
 ## Tailwind is compiled and committed, not loaded from the CDN
 
@@ -492,14 +492,15 @@ tailwindcss-3.4.17 -c tailwind.config.js -i tools/tailwind-src.css -o assets/tai
 
 ## Headshot sizing — bigger than it looks
 
-Team headshots are NOT thumbnails. `#team-grid` is `sm:grid-cols-2 lg:grid-cols-4`, so
-the rendered square is:
+Team headshots are NOT thumbnails. `#team-grid` is `sm:grid-cols-2 lg:grid-cols-4`, plus
+5 columns from 1280px (design-pass CSS), so the rendered square is:
 
 | viewport | columns | photo | needs @2x |
 |---|---|---|---|
 | 390px | 1 | 326px | 704px |
 | 768px | 2 | 332px | 717px |
-| 1280px | 4 | 266px | 575px |
+| 1024px | 4 | 202px | 404px |
+| 1280px | 5 | 205px | 410px |
 
 The **phone** is the largest case, because the grid collapses to one column. Hover also
 scales 1.08. So the source floor is ~700px on the short side — `object-cover` +
@@ -514,6 +515,33 @@ Note for future photo collection: **30 of 36 headshots are still under 532px on 
 short side**, i.e. already soft on a 2x desktop card. The constraint here is source
 material, not compression — ask for larger files when people send new photos rather
 than upscaling these.
+
+## Design pass (Dec 2026): what changed and why
+
+Goal: look like a studio built it, not a template. The CSS for all of it is one commented
+block at the end of each homepage's `<style>` ("Design pass (Dec 2026)"), mirrored in
+rdrp.html and bde.html; parents.html carries the header and footer parts.
+
+- **Lockups are live text** (`.lockup`): "Stanford University" over the program name, in
+  the header and the footer. The old image lockups set their tagline ~5px tall and sat
+  beside a second "Stanford University"; the footer repeated the name under the image.
+  `rdrp-seal.png` and `bde-banner.png` are no longer referenced by any page.
+- **Hero is sized by its content** (`.hero-pad`) instead of a fixed 560px, so the first
+  screen at 1440x900 reaches the next section. The inactive half is a flat tint of its
+  own colour (`--other-tint`), not a dimmed, desaturated copy.
+- **No tracked-caps eyebrows, icon badges or pills.** Headings are sentence case; feature
+  blocks are a 2px accent rule plus a heading (`.feature`); ROAR's figures are numbers on
+  hairlines (`.stat`); link chips and citation counts are plain text. Headings use
+  `text-wrap: balance` so none ends on a single word.
+- **Media shows the newest 8** with "Show all N stories" (`MEDIA_INITIAL` in site.js).
+  Filters apply to the whole list and the expanded state carries across filter clicks.
+  This took the media section from ~4,200px to ~900px.
+- **ROAR@Home thumbnails are all 4:3** (guide covers crop to their top) so card titles
+  line up; the carousel arrows sit at the new image midline (`#resource-prev/next`).
+- **bde software:** pyAFQ is a full-width card with its picture beside the text
+  (`.sw-card`/`.sw-pic`), and the cards run in pipeline order — pyAFQ, AFQ-Browser,
+  AFQ-Insight — then Swipes. Side by side, the image card left a hole under AFQ-Insight.
+- Page heights at 1440: rdrp 13,609 → ~10,000px, bde 15,714 → ~12,100px.
 
 ## Known gaps / deferred (ask before assuming these are wanted)
 
